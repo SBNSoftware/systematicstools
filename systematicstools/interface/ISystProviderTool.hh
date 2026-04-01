@@ -112,6 +112,16 @@ public:
   /// parameters before and after the call.
   bool ConfigureFromParameterHeaders(fhicl::ParameterSet const &ps);
 
+  ///\brief Override the stored configuration for a parameter's variartions.
+  ///
+  /// Most useful if/when a downstream user want to specify specific variations
+  /// in the process of a programmatic study, where those variations weren't known
+  /// at the time of configuration. (See, e.g., NuSystematics/IGENIESystParameterTool)
+  void OverrideVariations(paramId_t param, std::vector<double> const & vals)
+  {
+    GetParam(fSystMetaData, param).paramVariations = vals;
+  }
+
 #ifndef NO_ART
   virtual std::unique_ptr<EventResponse>
   GetEventResponse(art::Event const &) = 0;

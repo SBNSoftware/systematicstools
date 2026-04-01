@@ -188,4 +188,31 @@ bool ParseFHiCLSimpleToolConfigurationParameter(
   return true;
 }
 
+bool ParseFhiclToolConfigurationParameter(
+    fhicl::ParameterSet const & paramset, std::string const &parameter_name,
+    SystParamHeader &hdr, uint64_t seed, size_t NThrows) {
+  
+  std::string CV_key = parameter_name + "_central_value";
+  std::string Tweak_key = parameter_name + "_variation_descriptor";
+
+  if (!ParseFHiCLVariationDescriptor(paramset, CV_key, Tweak_key, hdr)) {
+    return false;
+  }
+
+  // override isSplinable if specified
+  if( paramset.has_key(parameter_name + "_isSplineable") ) {
+    hdr.isSplineable = paramset.get<bool>(parameter_name + "_isSplineable");
+  }
+
+  hdr.prettyName = parameter_name;
+  
+  std::string NThrows_key = parameter_name + "_nthrows";
+  std::string RandDist_key = parameter_name + "_random_distribution";
+
+  MakeFHiCLDefinedRandomVariations(paramset, NThrows_key, hdr, RandDist_key, 
+				   seed, NThrows);
+
+  return true;
+}
+
 } // namespace systtools

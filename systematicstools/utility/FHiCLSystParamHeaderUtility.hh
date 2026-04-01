@@ -95,5 +95,26 @@ bool ParseFHiCLSimpleToolConfigurationParameter(
     fhicl::ParameterSet const &paramset, std::string const &parameter_name,
     SystParamHeader &hdr, uint64_t seed = 0, size_t NThrows = 0);
 
+///\brief Builds SystParamHeader from standardized FHiCL that can be used to
+/// write Tool Configuration files.
+///
+/// Returns if parameter configuration keys were found.
+///
+/// Looks for the following keys in paramset:
+/// * <parameter_name>_central_value
+/// * <parameter_name>_variation_descriptor
+///
+/// e.g. { MyParam_central_value: 0.5 MyParam_tweak_definition: (-3,3,1) }
+/// Will build the SystParamHeader: {
+///  prettyName = MyParam
+///  centralParamValue = 0.5
+///  paramVariations = [-3, -2, -1, 0, 1, 2, 3]
+///  }
+///
+/// Uses ParseFHiCLVariationDescriptor and MakeFHiCLDefinedRandomVariations
+  bool ParseFhiclToolConfigurationParameter(
+      fhicl::ParameterSet const &paramset, std::string const &parameter_name,
+      SystParamHeader &hdr, uint64_t seed = 0, size_t NThrows = 0);
+
 } // namespace systtools
 #endif
